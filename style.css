@@ -1,0 +1,104 @@
+body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f7f6;
+    color: #333;
+}
+
+#app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Styling */
+#sidebar {
+    width: 200px;
+    background-color: #2c3e50;
+    color: white;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+#sidebar h2 {
+    color: #4CAF50;
+    margin-top: 0;
+}
+
+.nav-link {
+    display: block;
+    padding: 10px 0;
+    color: #ecf0f1;
+    text-decoration: none;
+    transition: background-color 0.3s;
+    border-radius: 4px;
+    padding-left: 5px;
+}
+
+.nav-link:hover, .nav-link.active {
+    background-color: #34495e;
+    color: white;
+}
+
+/* Main Content Styling */
+#content {
+    flex-grow: 1;
+    padding: 20px;
+}
+
+.view {
+    display: none; /* Hide all views by default */
+}
+
+.view.active {
+    display: block; /* Show the active view */
+}
+
+/* Form Styling */
+#payment-form label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+#payment-form input, #payment-form textarea, #payment-form select, #search-data input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Important for padding/border not affecting total width */
+}
+
+#payment-form button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#payment-form button:hover {
+    background-color: #45a049;
+}
+
+/* Table Styling */
+#data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+#data-table th, #data-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+#data-table th {
+    background-color: #2c3e50;
+    color: white;
+}

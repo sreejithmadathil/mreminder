@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Reminder PWA</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2196F3">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app">
+        <aside id="sidebar">
+            <h2>💰 Payments</h2>
+            <nav>
+                <a href="#" class="nav-link active" data-view="alerts">🔔 Alerts (Today/Week)</a>
+                <a href="#" class="nav-link" data-view="add-payment">➕ Add Payment</a>
+                <a href="#" class="nav-link" data-view="search-data">🔍 Search & All Data</a>
+            </nav>
+        </aside>
+
+        <main id="content">
+            <section id="alerts" class="view active">
+                <h2>Today's & This Week's Alerts</h2>
+                <div id="today-alerts">
+                    <h3>Today's Payments</h3>
+                    <ul id="today-list"></ul>
+                </div>
+                <hr>
+                <div id="week-alerts">
+                    <h3>This Week's Payments</h3>
+                    <ul id="week-list"></ul>
+                </div>
+            </section>
+
+            <section id="add-payment" class="view">
+                <h2>Add New Payment</h2>
+                <form id="payment-form">
+			<input type="hidden" id="payment-id" value="">
+                    <label for="item">Item/Service:</label>
+                    <input type="text" id="item" required>
+
+                    <label for="amount">Amount:</label>
+                    <input type="number" id="amount" step="0.01" required>
+
+                    <label for="recurring-nature">Recurring Nature:</label>
+                    <select id="recurring-nature" required>
+                        <option value="Day">Day</option>
+                        <option value="Week">Week</option>
+                        <option value="Month">Month</option>
+                        <option value="Year">Year</option>
+                    </select>
+
+                    <label for="recurring-no">Recurring Interval (e.g., 30 for Monthly):</label>
+                    <input type="number" id="recurring-no" required value="30">
+
+                    <label for="description">Description:</label>
+                    <textarea id="description"></textarea>
+
+                    <label for="last-paid-date">Last Paid Date:</label>
+                    <input type="date" id="last-paid-date" required>
+
+                    <label for="remarks">Remarks:</label>
+                    <input type="text" id="remarks">
+                    
+                    <button type="submit">Save Payment</button>
+                </form>
+            </section>
+
+            <section id="search-data" class="view">
+                <h2>Search & All Payments</h2>
+                <input type="text" id="data-search" placeholder="Search by Item, Description, etc.">
+                <table id="data-table">
+                    </table>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="sw.js"></script> </body>
+</html>
